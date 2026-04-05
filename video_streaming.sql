@@ -1,4 +1,4 @@
-ymysql> USE video_streaming_db;
+mysql> USE video_streaming_db;
 Database changed
 mysql> CREATE TABLE USER (
     ->     user_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -260,9 +260,7 @@ mysql> SELECT C.channel_name, COUNT(V.video_id) AS total_videos
     -> FROM CHANNEL C
     -> LEFT JOIN VIDEO V ON C.channel_id = V.channel_id
     -> GROUP BY C.channel_id, C.channel_name;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'SELECT C.channel_name, COUNT(V.video_id) AS total_videos
-FROM CHANNEL C
-LEFT JOI' at line 5
+
 mysql> SELECT C.channel_name, COUNT(V.video_id) AS total_videos
     -> FROM CHANNEL C
     -> LEFT JOIN VIDEO V ON C.channel_id = V.channel_id
@@ -408,28 +406,6 @@ LEFT JOIN LIKES L ON V.video_id = L.video_id
 GROUP BY V.video_id, V.title, V.views
 ORDER BY V.views DESC, likes DESC
 LIMIT 5;
-bash: syntax error near unexpected token `('
-bash: FROM: command not found...
-bash: LEFT: command not found...
-bash: GROUP: command not found...
-bash: ORDER: command not found...
-bash: LIMIT: command not found...
-shikha17@fedora:~$ mysql -u root -p
-Enter password: 
-ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
-shikha17@fedora:~$ mysql -u root -p
-Enter password: 
-Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 13
-Server version: 8.0.42 Source distribution
-
-Copyright (c) 2000, 2025, Oracle and/or its affiliates.
-
-Oracle is a registered trademark of Oracle Corporation and/or its
-affiliates. Other names may be trademarks of their respective
-owners.
-
-Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
 mysql> SELECT V.title, V.views, COUNT(L.like_id) AS likes
     -> FROM VIDEO V
